@@ -1,0 +1,74 @@
+Para realizar a requisição é necessário instância da classe client da API que deseja consumir e utilizar seu métodos para realizar as requisições.
+
+**Use the namespace:** Ibge.Sdk.Clients
+
+## **API de Localidades**
+A API permite acesso às divisões político-administrativas do Brasil.
+Ex:
+
+[source,C#]
+----
+var client = new IbgeLocationClient();
+----
+
+Caso seja necessário é possível instânciar uma classe connector com uma URL base e uma api para alterar o endpoint final que o client irá consumir.
+**Use the namespace:** Ibge.Sdk.Services
+Ex:
+
+[source,C#]
+----
+var connector = new IbgeConnector("location/", "https://servicodados.ibge.gov.br/api/v1/");
+var client = new IbgeLocationClient(connector);
+----
+
+### **Municípios**
+#### **Municípios**
+Retorna a lista de todos os municípios cadastrados.
+
+Ex:
+[source,C#]
+----
+var client = new IbgeLocationClient();
+var result = await client.GetCountyAsync();
+----
+
+#### **Municípios por Identificador**
+Retorna a lista de todos os municípios utilizando um ou mais identificadores como consulta.
+
+Ex:
+[source,C#]
+----
+var client = new IbgeLocationClient();
+var result = await client.GetCountyByIdAsync(new List<int> { 1600303 });
+----
+
+#### **Municípios por UF**
+Retorna a lista de todos os municípios utilizando um ou mais identificadores da UF como consulta.
+
+Ex:
+[source,C#]
+----
+var client = new IbgeLocationClient();
+var result = await client.GetCountyByUfAsync(new List<int> { 33 });
+----
+
+#### **Municípios por Mesorregião**
+Retorna a lista de todos os municípios utilizando um ou mais identificadores da mesorregião como consulta.
+
+Ex:
+[source,C#]
+----
+var client = new IbgeLocationClient();
+var result = await client.GetCountyByMesoRegionAsync(new List<int> { 3303 });
+----
+
+#### **Municípios por Região**
+Retorna a lista de todos os municípios utilizando um ou mais identificadores da região como consulta.
+
+Ex:
+[source,C#]
+----
+var client = new IbgeLocationClient();
+var result = await client.GetCountyByRegionAsync(new List<int> { 3 });
+----
+
